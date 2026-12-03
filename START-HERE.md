@@ -30,8 +30,6 @@ Double-click: index.html
 - Timeline → See event sequence
 ```
 
-**Done!** Platform is working. ✅
-
 ---
 
 ## 🎯 What You Have
@@ -75,20 +73,9 @@ Ready-to-use files simulating real cloud threats:
   - Expected results
   - Quick validation checklist
 
-### Detailed Guides
-- **[TEST-DATASETS-GUIDE.md](TEST-DATASETS-GUIDE.md)** - Deep dive into each dataset
-- **[COLOR-THEME-GUIDE.md](COLOR-THEME-GUIDE.md)** - Color palette and design
-- **[TESTING-SUMMARY.md](TESTING-SUMMARY.md)** - Complete testing information
-- **[DELIVERY-SUMMARY.md](DELIVERY-SUMMARY.md)** - What's been delivered
-
 ### Getting Started
 - **[README.md](README.md)** - Platform overview
 - **[QUICK-START.md](QUICK-START.md)** - Setup instructions
-
-### Technical Details
-- **[PLATFORM-OVERVIEW.md](PLATFORM-OVERVIEW.md)** - Architecture guide
-- **[FEATURES.md](FEATURES.md)** - Feature list
-- **[ML-FEATURES.md](ML-FEATURES.md)** - ML capabilities
 
 ---
 
@@ -98,7 +85,7 @@ Ready-to-use files simulating real cloud threats:
 ```
 1. Import: test-dataset-1-brute-force.csv
    → Check: Incidents appear
-   → Look: Risk scores show
+   → Look: Risk scores show 
    
 2. Import: test-dataset-5-s3-exposed.csv
    → Check: Critical alerts show
@@ -163,9 +150,6 @@ Test remaining 10 datasets:
 
 ### Q: How do I start testing?
 **A:** See [TEST-DATASETS-QUICK-START.md](TEST-DATASETS-QUICK-START.md) for step-by-step instructions.
-
-### Q: What's the new color scheme?
-**A:** See [COLOR-THEME-GUIDE.md](COLOR-THEME-GUIDE.md) for complete color specifications.
 
 ### Q: Do I need to install anything?
 **A:** No! Just open `index.html` in your browser. Everything works locally.
@@ -245,15 +229,6 @@ The platform is fully functional with:
 2. Set up integrations
 3. Tune ML thresholds
 4. Deploy to production
-
----
-
-## 📞 Support
-
-**Quick Help:** See [TEST-DATASETS-QUICK-START.md](TEST-DATASETS-QUICK-START.md)  
-**Detailed Help:** See [TEST-DATASETS-GUIDE.md](TEST-DATASETS-GUIDE.md)  
-**Design Questions:** See [COLOR-THEME-GUIDE.md](COLOR-THEME-GUIDE.md)  
-**Technical Issues:** See [README.md](README.md)
 
 ---
 
