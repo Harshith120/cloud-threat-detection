@@ -1,0 +1,6 @@
+timestamp,eventName,principalId,sourceIPAddress,userAgent,eventResult,resourceName,eventSource,awsRegion,eventCategory,description
+2026-12-03T11:00:00Z,PutUserPolicy,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:user/admin,iam.amazonaws.com,us-east-1,IAM,Added AdministratorAccess policy to user admin
+2026-12-03T11:05:00Z,AttachUserPolicy,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:user/regular-user,iam.amazonaws.com,us-east-1,IAM,Attached S3FullAccess policy to regular user
+2026-12-03T11:10:00Z,PutRolePolicy,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:role/lambda-exec,iam.amazonaws.com,us-east-1,IAM,Added inline policy with DatabaseAccess to Lambda role
+2026-12-03T11:15:00Z,CreateAccessKey,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:user/service-account,iam.amazonaws.com,us-east-1,IAM,Created new access key for service account
+2026-12-03T11:20:00Z,UpdateAssumeRolePolicy,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:role/cross-account,iam.amazonaws.com,us-east-1,IAM,Modified trust relationship to allow external AWS account

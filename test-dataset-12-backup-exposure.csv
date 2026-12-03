@@ -1,0 +1,7 @@
+timestamp,eventName,principalId,sourceIPAddress,userAgent,eventResult,resourceName,eventSource,awsRegion,eventCategory,description
+2026-12-03T22:00:00Z,PutBucketPolicy,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:s3:::backup-bucket,s3.amazonaws.com,us-east-1,Storage,Modified backup bucket policy
+2026-12-03T22:05:00Z,PutBucketAcl,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:s3:::backup-bucket,s3.amazonaws.com,us-east-1,Storage,Changed backup bucket to public
+2026-12-03T22:10:00Z,CreateDBSnapshot,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:rds:us-east-1:123456789:cluster-snapshot:backup-snapshot-1,rds.amazonaws.com,us-east-1,API,Created production database backup
+2026-12-03T22:15:00Z,ModifyDBClusterSnapshotAttribute,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:rds:us-east-1:123456789:cluster-snapshot:backup-snapshot-1,rds.amazonaws.com,us-east-1,API,Made database backup publicly restorable
+2026-12-03T22:20:00Z,CopySnapshot,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:ec2:us-east-1:123456789:snapshot/snap-0123456789abcdef0,ec2.amazonaws.com,us-east-1,API,Copied EBS snapshot
+2026-12-03T22:25:00Z,ModifySnapshotAttribute,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:ec2:us-east-1:123456789:snapshot/snap-0123456789abcdef0,ec2.amazonaws.com,us-east-1,API,Shared EBS snapshot publicly

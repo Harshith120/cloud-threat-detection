@@ -1,0 +1,8 @@
+timestamp,eventName,principalId,sourceIPAddress,userAgent,eventResult,resourceName,eventSource,awsRegion,eventCategory,description
+2026-12-03T19:00:00Z,CreateUser,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:user/backdoor-user-1,iam.amazonaws.com,us-east-1,IAM,Created suspicious user account
+2026-12-03T19:05:00Z,CreateUser,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:user/backdoor-user-2,iam.amazonaws.com,us-east-1,IAM,Created suspicious user account
+2026-12-03T19:10:00Z,CreateUser,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:user/backdoor-user-3,iam.amazonaws.com,us-east-1,IAM,Created suspicious user account
+2026-12-03T19:15:00Z,AttachUserPolicy,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:user/backdoor-user-1,iam.amazonaws.com,us-east-1,IAM,Attached AdministratorAccess to backdoor user
+2026-12-03T19:20:00Z,AttachUserPolicy,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:user/backdoor-user-2,iam.amazonaws.com,us-east-1,IAM,Attached AdministratorAccess to backdoor user
+2026-12-03T19:25:00Z,CreateAccessKey,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:user/backdoor-user-1,iam.amazonaws.com,us-east-1,IAM,Created access key for backdoor account
+2026-12-03T19:30:00Z,CreateRole,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:iam::123456789:role/backdoor-role,iam.amazonaws.com,us-east-1,IAM,Created suspicious role with cross-account trust

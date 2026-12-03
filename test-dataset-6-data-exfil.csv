@@ -1,0 +1,7 @@
+timestamp,eventName,principalId,sourceIPAddress,userAgent,eventResult,resourceName,eventSource,awsRegion,eventCategory,description
+2026-12-03T16:00:00Z,GetDBClusterSnapshot,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:rds:us-east-1:123456789:cluster-snapshot:prod-db-snapshot,rds.amazonaws.com,us-east-1,API,Downloaded RDS snapshot
+2026-12-03T16:05:00Z,DescribeDBInstances,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:rds:us-east-1:123456789:db:prod-database,rds.amazonaws.com,us-east-1,API,Enumerated database instances
+2026-12-03T16:10:00Z,ModifyDBInstance,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:rds:us-east-1:123456789:db:prod-database,rds.amazonaws.com,us-east-1,API,Modified database security settings
+2026-12-03T16:15:00Z,DeleteDBInstance,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:rds:us-east-1:123456789:db:backup-database,rds.amazonaws.com,us-east-1,API,Deleted backup database
+2026-12-03T16:20:00Z,CreateDBSnapshot,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:rds:us-east-1:123456789:cluster-snapshot:exfil-snapshot,rds.amazonaws.com,us-east-1,API,Created snapshot of production database
+2026-12-03T16:25:00Z,ModifyDBClusterSnapshotAttribute,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,arn:aws:rds:us-east-1:123456789:cluster-snapshot:exfil-snapshot,rds.amazonaws.com,us-east-1,API,Made snapshot publicly accessible

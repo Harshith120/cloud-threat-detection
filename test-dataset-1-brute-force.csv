@@ -1,0 +1,11 @@
+timestamp,eventName,principalId,sourceIPAddress,userAgent,eventResult,resourceName,eventSource,awsRegion,eventCategory,description
+2026-12-03T10:00:00Z,ConsoleLogin,user@example.com,203.0.113.45,Mozilla/5.0,Failed,arn:aws:iam::123456789:user/john.doe,iam.amazonaws.com,us-east-1,Authentication,Failed login attempt 1
+2026-12-03T10:00:15Z,ConsoleLogin,user@example.com,203.0.113.45,Mozilla/5.0,Failed,arn:aws:iam::123456789:user/john.doe,iam.amazonaws.com,us-east-1,Authentication,Failed login attempt 2
+2026-12-03T10:00:30Z,ConsoleLogin,user@example.com,203.0.113.45,Mozilla/5.0,Failed,arn:aws:iam::123456789:user/john.doe,iam.amazonaws.com,us-east-1,Authentication,Failed login attempt 3
+2026-12-03T10:00:45Z,ConsoleLogin,user@example.com,203.0.113.45,Mozilla/5.0,Failed,arn:aws:iam::123456789:user/john.doe,iam.amazonaws.com,us-east-1,Authentication,Failed login attempt 4
+2026-12-03T10:01:00Z,ConsoleLogin,user@example.com,203.0.113.45,Mozilla/5.0,Failed,arn:aws:iam::123456789:user/john.doe,iam.amazonaws.com,us-east-1,Authentication,Failed login attempt 5
+2026-12-03T10:01:15Z,ConsoleLogin,user@example.com,203.0.113.45,Mozilla/5.0,Failed,arn:aws:iam::123456789:user/john.doe,iam.amazonaws.com,us-east-1,Authentication,Failed login attempt 6
+2026-12-03T10:01:30Z,ConsoleLogin,user@example.com,203.0.113.45,Mozilla/5.0,Failed,arn:aws:iam::123456789:user/john.doe,iam.amazonaws.com,us-east-1,Authentication,Failed login attempt 7
+2026-12-03T10:01:45Z,ConsoleLogin,user@example.com,203.0.113.45,Mozilla/5.0,Failed,arn:aws:iam::123456789:user/john.doe,iam.amazonaws.com,us-east-1,Authentication,Failed login attempt 8
+2026-12-03T10:02:00Z,ConsoleLogin,user@example.com,203.0.113.45,Mozilla/5.0,Failed,arn:aws:iam::123456789:user/john.doe,iam.amazonaws.com,us-east-1,Authentication,Failed login attempt 9
+2026-12-03T10:02:15Z,ConsoleLogin,user@example.com,203.0.113.45,Mozilla/5.0,Success,arn:aws:iam::123456789:user/john.doe,iam.amazonaws.com,us-east-1,Authentication,Successful login after 9 failed attempts

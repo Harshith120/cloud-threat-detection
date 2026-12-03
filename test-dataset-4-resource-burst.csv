@@ -1,0 +1,9 @@
+timestamp,eventName,principalId,sourceIPAddress,userAgent,eventResult,resourceName,eventSource,awsRegion,eventCategory,description
+2026-12-03T14:00:00Z,RunInstances,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,ami-0abcd1234efgh5678,ec2.amazonaws.com,us-east-1,ResourceCreation,Created 1 EC2 instance
+2026-12-03T14:05:00Z,RunInstances,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,ami-0abcd1234efgh5678,ec2.amazonaws.com,us-east-1,ResourceCreation,Created 5 EC2 instances
+2026-12-03T14:10:00Z,RunInstances,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,ami-0abcd1234efgh5678,ec2.amazonaws.com,us-east-1,ResourceCreation,Created 10 EC2 instances
+2026-12-03T14:15:00Z,RunInstances,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,ami-0abcd1234efgh5678,ec2.amazonaws.com,us-east-1,ResourceCreation,Created 8 EC2 instances
+2026-12-03T14:20:00Z,CreateVolume,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,vol-0123456789abcdef0,ec2.amazonaws.com,us-east-1,ResourceCreation,Created 15 EBS volumes
+2026-12-03T14:25:00Z,CreateSecurityGroup,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,sg-0123456789abcdef0,ec2.amazonaws.com,us-east-1,ResourceCreation,Created 5 security groups
+2026-12-03T14:30:00Z,AllocateAddress,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,eipalloc-0123456789abcdef0,ec2.amazonaws.com,us-east-1,ResourceCreation,Allocated 20 Elastic IPs
+2026-12-03T14:35:00Z,CreateNetworkInterface,AIDAJ45Q7YFFAREXAMPLE,10.0.1.100,aws-cli/2.0,Success,eni-0123456789abcdef0,ec2.amazonaws.com,us-east-1,ResourceCreation,Created 12 network interfaces

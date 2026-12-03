@@ -1,0 +1,9 @@
+timestamp,eventName,principalId,sourceIPAddress,userAgent,eventResult,resourceName,eventSource,awsRegion,eventCategory,description
+2026-12-03T21:00:00Z,ConsoleLogin,AIDAKEXAMPLE123456,198.51.100.5,Mozilla/5.0,Success,arn:aws:iam::123456789:user/contractor-dev,iam.amazonaws.com,eu-west-1,Authentication,Contractor login from Ireland
+2026-12-03T21:05:00Z,DescribeInstances,AIDAKEXAMPLE123456,198.51.100.5,aws-cli/2.0,Success,arn:aws:ec2:eu-west-1:123456789:instance,ec2.amazonaws.com,eu-west-1,API,Listed instances in EU region
+2026-12-03T21:10:00Z,CreateDBSnapshot,AIDAKEXAMPLE123456,198.51.100.5,aws-cli/2.0,Success,arn:aws:rds:eu-west-1:123456789:cluster-snapshot:contractor-snapshot,rds.amazonaws.com,eu-west-1,API,Created database snapshot
+2026-12-03T21:15:00Z,ModifyDBClusterSnapshotAttribute,AIDAKEXAMPLE123456,198.51.100.5,aws-cli/2.0,Success,arn:aws:rds:eu-west-1:123456789:cluster-snapshot:contractor-snapshot,rds.amazonaws.com,eu-west-1,API,Shared snapshot with external AWS account 999888777666
+2026-12-03T21:20:00Z,DescribeSecurityGroups,AIDAKEXAMPLE123456,198.51.100.5,aws-cli/2.0,Success,arn:aws:ec2:eu-west-1:123456789:security-group,ec2.amazonaws.com,eu-west-1,API,Enumerated security groups in EU
+2026-12-03T21:25:00Z,PutBucketPolicy,AIDAKEXAMPLE123456,198.51.100.5,aws-cli/2.0,Success,arn:aws:s3:::eu-data-bucket,s3.amazonaws.com,eu-west-1,Storage,Added cross-account access to S3
+2026-12-03T21:30:00Z,GetObject,AIDAKEXAMPLE123456,198.51.100.5,aws-cli/2.0,Success,arn:aws:s3:::eu-data-bucket/financial-reports.csv,s3.amazonaws.com,eu-west-1,API,Downloaded sensitive reports
+2026-12-03T21:35:00Z,ListBuckets,AIDAKEXAMPLE123456,198.51.100.5,aws-cli/2.0,Success,arn:aws:s3:::*,s3.amazonaws.com,eu-west-1,API,Listed all accessible S3 buckets

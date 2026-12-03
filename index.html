@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e27">
+  <meta name="description" content="Production-ready cloud security monitoring platform for detecting and responding to threats.">
+  <title>Cloud Security Platform | Threat Detection & Response</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="ml-threat-detection.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Main App Container -->
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg viewBox="0 0 32 32" fill="none" width="24" height="24">
+            <path d="M16 3 27 7v8c0 7.3-4.7 12.2-11 14C9.7 27.2 5 22.3 5 15V7l11-4Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="m11 16 3.2 3.2L21.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Sentinel</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-label">MAIN</div>
+          <button class="nav-item active" data-view="overview">
+            <span class="nav-icon">📊</span>
+            <span>Overview</span>
+          </button>
+          <button class="nav-item" data-view="incidents">
+            <span class="nav-icon">🚨</span>
+            <span>Incidents</span>
+            <span class="nav-badge" id="incident-badge">0</span>
+          </button>
+          <button class="nav-item" data-view="audit">
+            <span class="nav-icon">📋</span>
+            <span>Audit Log</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label">TOOLS</div>
+          <button class="nav-item" data-view="rules">
+            <span class="nav-icon">⚙️</span>
+            <span>Detection Rules</span>
+          </button>
+          <button class="nav-item" data-view="export">
+            <span class="nav-icon">📤</span>
+            <span>Export & Reports</span>
+          </button>
+          <button class="nav-item" data-view="settings">
+            <span class="nav-icon">⚡</span>
+            <span>Settings</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button class="btn-primary" id="import-logs-btn">
+          <span>📂</span> Import Logs
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      <!-- Header -->
+      <header class="top-bar">
+        <div class="breadcrumb">
+          <span id="page-title">Overview</span>
+        </div>
+        <div class="top-bar-actions">
+          <input type="text" class="search-box" id="search-input" placeholder="Search events, identities, IPs...">
+          <div class="user-menu">
+            <span class="user-avatar">JD</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Sections -->
+      <div class="content">
+
+        <!-- OVERVIEW VIEW -->
+        <section id="overview-view" class="view-section active">
+          <!-- Key Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-card critical">
+              <div class="metric-value" id="metric-critical">0</div>
+              <div class="metric-label">Critical Alerts</div>
+              <div class="metric-change">🔴 Requires immediate action</div>
+            </div>
+            <div class="metric-card high">
+              <div class="metric-value" id="metric-high">0</div>
+              <div class="metric-label">High Priority</div>
+              <div class="metric-change">🟠 Review within 1 hour</div>
+            </div>
+            <div class="metric-card medium">
+              <div class="metric-value" id="metric-medium">0</div>
+              <div class="metric-label">Medium Alerts</div>
+              <div class="metric-change">🟡 Monitor closely</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value" id="metric-total">0</div>
+              <div class="metric-label">Total Events</div>
+              <div class="metric-change">Events analyzed</div>
+            </div>
+          </div>
+
+          <!-- Recent Incidents -->
+          <div class="section-container">
+            <div class="section-header">
+              <h2>Recent Incidents</h2>
+              <div class="filter-controls">
+                <select id="severity-filter" class="filter-select">
+                  <option value="">All Severities</option>
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+            <div class="incident-list" id="overview-incidents">
+              <div class="empty-state">
+                <div class="empty-icon">📂</div>
+                <p>No incidents yet. Import logs to get started.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Timeline -->
+          <div class="section-container">
+            <div class="section-header">
+              <h2>Activity Timeline</h2>
+            </div>
+            <div class="activity-timeline" id="activity-timeline">
+              <div class="empty-state">
+                <p>Import audit logs to see activity</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INCIDENTS VIEW -->
+        <section id="incidents-view" class="view-section">
+          <div class="section-header">
+            <h2>Security Incidents</h2>
+            <div class="filter-controls">
+              <select id="incident-severity-filter" class="filter-select">
+                <option value="">All Severities</option>
+                <option value="Critical">Critical Only</option>
+                <option value="High">High & Critical</option>
+                <option value="Medium">Medium & Above</option>
+              </select>
+              <select id="incident-status-filter" class="filter-select">
+                <option value="">All Status</option>
+                <option value="open">Open</option>
+                <option value="investigating">Investigating</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+          <div class="incidents-container">
+            <div class="incidents-list" id="incidents-list">
+              <div class="empty-state">
+                <p>No incidents found</p>
+              </div>
+            </div>
+            <div class="incident-details-panel" id="incident-panel" style="display: none;">
+              <div class="panel-header">
+                <button class="btn-close" id="close-incident-panel">✕</button>
+              </div>
+              <div class="panel-content" id="incident-details">
+                <!-- Incident details will load here -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AUDIT LOG VIEW -->
+        <section id="audit-view" class="view-section">
+          <div class="section-header">
+            <h2>Audit Events</h2>
+            <div class="filter-controls">
+              <input type="text" id="event-search" class="filter-input" placeholder="Search events...">
+              <select id="event-type-filter" class="filter-select">
+                <option value="">All Event Types</option>
+                <option value="login">Login</option>
+                <option value="iam">IAM</option>
+                <option value="resource">Resource</option>
+                <option value="api">API</option>
+              </select>
+            </div>
+          </div>
+          <div class="events-table-container">
+            <table class="events-table" id="events-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Event</th>
+                  <th>Identity</th>
+                  <th>Source IP</th>
+                  <th>Outcome</th>
+                  <th>Risk</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="events-tbody">
+                <tr><td colspan="7" class="empty-cell">No events</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- DETECTION RULES VIEW -->
+        <section id="rules-view" class="view-section">
+          <div class="section-header">
+            <h2>Detection Rules</h2>
+            <button class="btn-secondary" id="add-rule-btn">+ Add Custom Rule</button>
+          </div>
+          <div class="rules-container" id="rules-list">
+            <!-- Rules will be loaded here -->
+          </div>
+        </section>
+
+        <!-- EXPORT VIEW -->
+        <section id="export-view" class="view-section">
+          <div class="section-header">
+            <h2>Export & Reports</h2>
+          </div>
+          <div class="export-options">
+            <div class="export-card">
+              <h3>🔍 Export Incidents</h3>
+              <p>Download incidents as JSON or CSV</p>
+              <button class="btn-secondary" id="export-incidents">Export Incidents</button>
+            </div>
+            <div class="export-card">
+              <h3>📊 Export Events</h3>
+              <p>Download all events with risk scores</p>
+              <button class="btn-secondary" id="export-events">Export Events</button>
+            </div>
+            <div class="export-card">
+              <h3>📋 Generate Report</h3>
+              <p>Create compliance/audit report</p>
+              <button class="btn-secondary" id="export-report">Generate Report</button>
+            </div>
+            <div class="export-card">
+              <h3>🔗 Integrations</h3>
+              <p>Connect to Slack, Teams, Splunk, etc.</p>
+              <button class="btn-secondary" id="integrations-btn">Configure</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section id="settings-view" class="view-section">
+          <div class="section-header">
+            <h2>Settings</h2>
+          </div>
+          <div class="settings-container">
+            <div class="settings-card">
+              <h3>Alert Thresholds</h3>
+              <div class="setting-item">
+                <label>Critical Risk Score</label>
+                <input type="range" id="critical-threshold" min="0" max="100" value="80">
+                <span id="critical-value">80</span>
+              </div>
+            </div>
+            <div class="settings-card">
+              <h3>Analysis Settings</h3>
+              <div class="setting-item checkbox">
+                <input type="checkbox" id="ml-enabled" checked>
+                <label>Enable ML Anomaly Detection</label>
+              </div>
+              <div class="setting-item checkbox">
+                <input type="checkbox" id="baseline-learning" checked>
+                <label>Learn baselines from imported data</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Hidden File Input -->
+  <input type="file" id="file-input" style="display: none;" accept=".json,.csv">
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="modal-overlay" style="display: none;"></div>
+  
+  <!-- Incident Details Modal -->
+  <div class="modal" id="incident-modal" style="display: none;">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h2 id="modal-title">Incident Details</h2>
+        <button class="modal-close" onclick="closeIncidentModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Content loads here -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeIncidentModal()">Close</button>
+        <button class="btn-primary" id="remediate-btn">Start Remediation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container"></div>
+</body>
+</html>
+        <a class="brand" href="#" aria-label="Sentinel overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 27 7v8c0 7.3-4.7 12.2-11 14C9.7 27.2 5 22.3 5 15V7l11-4Z" stroke="currentColor" stroke-width="1.7"/><path d="m11 16 3.2 3.2L21.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">sentinel<span>.</span></span>
+        </a>
+
+        <div class="workspace-switcher">
+          <span class="workspace-avatar">AC</span>
+          <span class="workspace-copy"><strong>Acme Corporation</strong><small>Security workspace</small></span>
+          <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="main-nav">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-item" data-view="incidents"><span class="nav-icon">◎</span>Incidents<span class="nav-count" id="nav-incident-count">6</span></button>
+          <button class="nav-item" data-view="audit"><span class="nav-icon">⌁</span>Audit log</button>
+          <button class="nav-item" data-view="rules"><span class="nav-icon">⌘</span>Detection rules</button>
+        </nav>
+
+        <div class="nav-label sources-label">CLOUD SOURCES</div>
+        <div class="source-row"><span class="source-dot aws">a</span><span>AWS sample data</span><span class="source-status muted"></span></div>
+        <div class="source-row"><span class="source-dot azure">▦</span><span>Azure sample data</span><span class="source-status muted"></span></div>
+        <div class="source-row"><span class="source-dot gcp">◆</span><span>Google Cloud</span><span class="source-status muted"></span></div>
+
+        <div class="sidebar-bottom">
+          <div class="plan-card">
+            <div class="plan-title"><span class="plan-spark">✳</span> Your environment</div>
+            <p>Sample data is active.<br>Connect a provider to monitor<br>your cloud environment.</p>
+            <button class="plan-link" id="connect-source">Explore integrations <span>↗</span></button>
+          </div>
+          <button class="profile-button">
+            <span class="profile-avatar">JD</span>
+            <span class="profile-copy"><strong>Jordan Davis</strong><small>Security analyst</small></span>
+            <span class="profile-more">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="page-title">Overview</strong></div>
+          <div class="topbar-actions">
+            <div class="demo-indicator"><span class="pulse-dot"></span><span>DEMO ENVIRONMENT</span></div>
+            <button class="icon-button" id="help-button" aria-label="About this demo" title="About this demo">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 7.5a1.9 1.9 0 1 1 3.3 1.3c-.9.9-1.5 1.1-1.5 2.2M10 14h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <button class="top-avatar" aria-label="Jordan Davis profile">JD</button>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>THREAT OPERATIONS <span class="eyebrow-date" id="current-date"></span></div>
+              <h1 id="page-heading">Security overview<span class="heading-period">.</span></h1>
+              <p class="page-subtitle">A clear view of activity across your cloud environment.</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button button-secondary" id="simulate-button"><span class="button-spark">✳</span> Simulate event</button>
+              <button class="button button-primary" id="import-button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12.5V16h12v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Import audit logs</button>
+              <input id="file-input" type="file" accept=".json,.csv,application/json,text/csv" hidden>
+            </div>
+          </section>
+
+          <div class="empty-upload-state" id="empty-upload-state">
+            <div class="empty-upload-content">
+              <svg viewBox="0 0 60 60" class="upload-icon"><path d="M30 10v30M15 25l15-15 15 15M15 48h30" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h2>No audit logs imported yet</h2>
+              <p>Upload CloudTrail JSON, Azure Activity logs, or CSV files to analyze threats and detections</p>
+              <button class="button button-primary" id="import-button-empty" style="margin-top: 1.5rem;"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12.5V16h12v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Import audit logs</button>
+            </div>
+          </div>
+
+          <section class="metric-grid" aria-label="Security metrics" id="metrics-section" hidden>
+            <article class="metric-card">
+              <div class="metric-top"><span>Detections found</span><span class="metric-icon icon-red">◎</span></div>
+              <div class="metric-value" id="metric-incidents">00</div>
+              <div class="metric-bottom"><span class="metric-info">From imported events</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Events analyzed</span><span class="metric-icon icon-blue">⌁</span></div>
+              <div class="metric-value" id="metric-events">0<span class="metric-unit"></span></div>
+              <div class="metric-bottom"><span class="metric-info">Total events</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Critical alerts</span><span class="metric-icon icon-red">◉</span></div>
+              <div class="metric-value" id="metric-critical">00</div>
+              <div class="metric-bottom"><span class="metric-info">Require immediate action</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>High-risk identities</span><span class="metric-icon icon-amber">♙</span></div>
+              <div class="metric-value" id="metric-identities">00</div>
+              <div class="metric-bottom"><span class="metric-info">With suspicious activity</span></div>
+            </article>
+          </section>
+
+          <section class="panel incidents-panel" id="incidents-section" hidden>
+            <div class="panel-heading incidents-heading">
+              <div class="incident-title-group"><div><h2 id="activity-title">Detected threats</h2><p id="activity-subtitle">Review suspicious activity and anomalies</p></div></div>
+              <div class="incident-controls">
+                <label class="search-box"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="search-input" type="search" placeholder="Search detections..." aria-label="Search detections"></label>
+                <button class="filter-button" id="severity-filter">All severities <span>⌄</span></button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead id="table-head">
+                  <tr><th>DETECTION</th><th>SEVERITY</th><th>IDENTITY</th><th>RESOURCE / IP</th><th>TIME</th><th><span class="sr-only">Open detection</span></th></tr>
+                </thead>
+                <tbody id="activity-rows"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state" hidden><span>⌕</span><strong>No matching detections</strong><p>Try a different search or severity filter.</p></div>
+            </div>
+            <div class="table-footer"><span id="results-count">0 detections</span></div>
+          </section>
+
+          <footer class="page-footer"><span>Sentinel Cloud Security <span class="footer-divider">·</span> Local demo</span><span>Data stays in this browser session</span></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="incident-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <button class="drawer-close" id="drawer-close" aria-label="Close incident details">×</button>
+        <div id="drawer-content"></div>
+      </section>
+    </div>
+  </body>
+</html>

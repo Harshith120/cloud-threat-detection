@@ -1,0 +1,5 @@
+timestamp,eventName,principalId,sourceIPAddress,userAgent,eventResult,resourceName,eventSource,awsRegion,eventCategory,description
+2026-12-03T12:00:00Z,ConsoleLogin,AIDAI5VXEXAMPLE,192.168.1.50,Mozilla/5.0 Chrome,Success,arn:aws:iam::123456789:user/alice,iam.amazonaws.com,us-east-1,Authentication,Normal login from known location
+2026-12-03T13:00:00Z,ConsoleLogin,AIDAI5VXEXAMPLE,183.97.145.200,Mozilla/5.0 Chrome,Success,arn:aws:iam::123456789:user/alice,iam.amazonaws.com,ap-southeast-1,Authentication,Unusual login - same user from Singapore within 1 hour
+2026-12-03T13:15:00Z,GetUser,AIDAI5VXEXAMPLE,183.97.145.200,aws-cli/2.0,Success,arn:aws:iam::123456789:user/alice,iam.amazonaws.com,ap-southeast-1,API,API call from Singapore location
+2026-12-03T13:30:00Z,DescribeInstances,AIDAI5VXEXAMPLE,183.97.145.200,aws-cli/2.0,Success,arn:aws:ec2::123456789:instance,ec2.amazonaws.com,ap-southeast-1,API,EC2 enumeration from new location

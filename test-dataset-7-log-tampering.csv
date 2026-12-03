@@ -1,0 +1,7 @@
+timestamp,eventName,principalId,sourceIPAddress,userAgent,eventResult,resourceName,eventSource,awsRegion,eventCategory,description
+2026-12-03T17:00:00Z,DeleteTrail,AIDAJ45Q7YFFAREXAMPLE,203.0.113.50,aws-cli/2.0,Success,arn:aws:cloudtrail:us-east-1:123456789:trail/security-trail,cloudtrail.amazonaws.com,us-east-1,Logging,Deleted CloudTrail logging
+2026-12-03T17:05:00Z,StopLogging,AIDAJ45Q7YFFAREXAMPLE,203.0.113.50,aws-cli/2.0,Success,arn:aws:cloudtrail:us-east-1:123456789:trail/backup-trail,cloudtrail.amazonaws.com,us-east-1,Logging,Stopped CloudTrail logging
+2026-12-03T17:10:00Z,PutEventSelectors,AIDAJ45Q7YFFAREXAMPLE,203.0.113.50,aws-cli/2.0,Success,arn:aws:cloudtrail:us-east-1:123456789:trail/main-trail,cloudtrail.amazonaws.com,us-east-1,Logging,Disabled data events logging
+2026-12-03T17:15:00Z,DeleteLogGroup,AIDAJ45Q7YFFAREXAMPLE,203.0.113.50,aws-cli/2.0,Success,arn:aws:logs:us-east-1:123456789:log-group:/aws/lambda/security-checks,logs.amazonaws.com,us-east-1,Logging,Deleted CloudWatch logs
+2026-12-03T17:20:00Z,PutMetricAlarm,AIDAJ45Q7YFFAREXAMPLE,203.0.113.50,aws-cli/2.0,Success,arn:aws:cloudwatch:us-east-1:123456789:alarm:UnauthorizedAPICallsAlarm,cloudwatch.amazonaws.com,us-east-1,Monitoring,Disabled security alarm
+2026-12-03T17:25:00Z,DeleteFlowLogs,AIDAJ45Q7YFFAREXAMPLE,203.0.113.50,aws-cli/2.0,Success,arn:aws:ec2:us-east-1:123456789:flow-logs/fl-0123456789abcdef0,ec2.amazonaws.com,us-east-1,Logging,Deleted VPC Flow Logs

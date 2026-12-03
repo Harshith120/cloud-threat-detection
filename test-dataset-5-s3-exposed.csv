@@ -1,0 +1,7 @@
+timestamp,eventName,principalId,sourceIPAddress,userAgent,eventResult,resourceName,eventSource,awsRegion,eventCategory,description
+2026-12-03T15:00:00Z,PutBucketPolicy,AIDAJ45Q7YFFAREXAMPLE,203.0.113.45,aws-cli/2.0,Success,arn:aws:s3:::company-data-bucket,s3.amazonaws.com,us-east-1,Storage,Modified bucket policy
+2026-12-03T15:05:00Z,PutBucketAcl,AIDAJ45Q7YFFAREXAMPLE,203.0.113.45,aws-cli/2.0,Success,arn:aws:s3:::company-data-bucket,s3.amazonaws.com,us-east-1,Storage,Changed bucket ACL to public-read
+2026-12-03T15:10:00Z,PutObjectAcl,AIDAJ45Q7YFFAREXAMPLE,203.0.113.45,aws-cli/2.0,Success,arn:aws:s3:::company-data-bucket/sensitive-docs,s3.amazonaws.com,us-east-1,Storage,Made sensitive documents publicly accessible
+2026-12-03T15:15:00Z,PutBucketVersioning,AIDAJ45Q7YFFAREXAMPLE,203.0.113.45,aws-cli/2.0,Success,arn:aws:s3:::company-data-bucket,s3.amazonaws.com,us-east-1,Storage,Disabled versioning on bucket
+2026-12-03T15:20:00Z,DeleteBucketPolicy,AIDAJ45Q7YFFAREXAMPLE,203.0.113.45,aws-cli/2.0,Success,arn:aws:s3:::company-data-bucket,s3.amazonaws.com,us-east-1,Storage,Deleted bucket policy restrictions
+2026-12-03T15:25:00Z,GetObject,UNKNOWN_IP,198.51.100.10,Mozilla/5.0,Success,arn:aws:s3:::company-data-bucket/customer-pii.csv,s3.amazonaws.com,us-east-1,DataAccess,Anonymous user downloaded PII data

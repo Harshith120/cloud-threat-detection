@@ -1,0 +1,9 @@
+timestamp,eventName,principalId,sourceIPAddress,userAgent,eventResult,resourceName,eventSource,awsRegion,eventCategory,description
+2026-12-03T20:00:00Z,DescribeInstances,AIDAJ45Q7YFFAREXAMPLE,203.0.113.60,aws-cli/2.0,Success,arn:aws:ec2:us-east-1:123456789:instance,ec2.amazonaws.com,us-east-1,API,Enumerated EC2 instances
+2026-12-03T20:05:00Z,DescribeSecurityGroups,AIDAJ45Q7YFFAREXAMPLE,203.0.113.60,aws-cli/2.0,Success,arn:aws:ec2:us-east-1:123456789:security-group,ec2.amazonaws.com,us-east-1,API,Enumerated security groups
+2026-12-03T20:10:00Z,DescribeNetworkInterfaces,AIDAJ45Q7YFFAREXAMPLE,203.0.113.60,aws-cli/2.0,Success,arn:aws:ec2:us-east-1:123456789:network-interface,ec2.amazonaws.com,us-east-1,API,Enumerated network interfaces
+2026-12-03T20:15:00Z,ListBuckets,AIDAJ45Q7YFFAREXAMPLE,203.0.113.60,aws-cli/2.0,Success,arn:aws:s3:::*,s3.amazonaws.com,us-east-1,API,Listed all S3 buckets
+2026-12-03T20:20:00Z,DescribeDBInstances,AIDAJ45Q7YFFAREXAMPLE,203.0.113.60,aws-cli/2.0,Success,arn:aws:rds:us-east-1:123456789:db:*,rds.amazonaws.com,us-east-1,API,Enumerated RDS instances
+2026-12-03T20:25:00Z,ListAccessKeys,AIDAJ45Q7YFFAREXAMPLE,203.0.113.60,aws-cli/2.0,Success,arn:aws:iam::123456789:user/admin,iam.amazonaws.com,us-east-1,API,Listed access keys
+2026-12-03T20:30:00Z,GetSecurityGroupPolicy,AIDAJ45Q7YFFAREXAMPLE,203.0.113.60,aws-cli/2.0,Success,arn:aws:ec2:us-east-1:123456789:security-group/sg-0123456789abcdef0,ec2.amazonaws.com,us-east-1,API,Retrieved security group policy
+2026-12-03T20:35:00Z,DescribeNetworkAcls,AIDAJ45Q7YFFAREXAMPLE,203.0.113.60,aws-cli/2.0,Success,arn:aws:ec2:us-east-1:123456789:network-acl,ec2.amazonaws.com,us-east-1,API,Enumerated network ACLs
